@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@keyframes matrix-scroll {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-100vh);
+  }
+}
+
+body {
+  background-color: #020507;
+  color: #00ff9d;
+  font-family: "Courier New", Courier, monospace;
+}
