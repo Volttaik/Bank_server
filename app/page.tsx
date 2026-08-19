@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { Landmark, Globe, ShieldCheck, Activity } from 'lucide-react';
 
 const generateHex = (len: number) => {
   let result = '0x';
@@ -269,10 +270,10 @@ function SystemTerminal() {
   );
 }
 
-function StatusBadge({ icon, title, lines }: { icon: string; title: string; lines: string[] }) {
+function StatusBadge({ icon, title, lines }: { icon: React.ReactNode; title: string; lines: string[] }) {
   return (
     <div className="flex items-center gap-3 px-4 py-2 border border-emerald-900/40 bg-black/40 rounded">
-      <div className="text-2xl">{icon}</div>
+      <div className="text-emerald-400 shrink-0">{icon}</div>
       <div>
         <div className="text-[10px] tracking-[0.15em] text-emerald-300/90 font-semibold">{title}</div>
         {lines.map((line, i) => (
@@ -427,26 +428,39 @@ function Header() {
   }, []);
   
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-900/40 bg-black/70 backdrop-blur px-4 py-2">
-      <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-full border border-emerald-500/40 flex items-center justify-center">
-          <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
+    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-900/40 bg-black/70 backdrop-blur px-4 py-3">
+      <div className="flex flex-col gap-3 w-full md:w-auto">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-full border border-emerald-500/40 flex items-center justify-center shrink-0">
+            <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div className="flex flex-wrap items-center">
+            <span className="text-[10px] sm:text-xs tracking-[0.2em] text-emerald-300/90 font-semibold whitespace-nowrap">DIGITAL OPERATING SYSTEM</span>
+            <span className="text-[9px] text-emerald-500/40 ml-2">v4.7.2</span>
+          </div>
         </div>
-        <div>
-          <span className="text-[10px] tracking-[0.2em] text-emerald-300/90 font-semibold">DIGITAL OPERATING SYSTEM</span>
-          <span className="text-[9px] text-emerald-500/40 ml-2">v4.7.2</span>
+        
+        {/* Mobile Bank Name */}
+        <div className="md:hidden block pl-1">
+          <div className="text-lg tracking-[0.15em] text-emerald-200/90 font-bold" style={{ fontFamily: 'Orbitron, sans-serif' }}>
+            BANK OF MONTREAL
+          </div>
+          <div className="text-[8px] tracking-[0.2em] text-emerald-500/40 mt-0.5">INTEGRITY. SECURITY. TRUST</div>
         </div>
       </div>
+
+      {/* Desktop Bank Name */}
       <div className="text-center hidden md:block">
-        <div className="text-sm tracking-[0.15em] text-emerald-200/90 font-bold" style={{ fontFamily: 'Orbitron, sans-serif' }}>
+        <div className="text-lg tracking-[0.15em] text-emerald-200/90 font-bold" style={{ fontFamily: 'Orbitron, sans-serif' }}>
           BANK OF MONTREAL
         </div>
-        <div className="text-[8px] tracking-[0.2em] text-emerald-500/40">INTEGRITY. SECURITY. TRUST</div>
+        <div className="text-[8px] tracking-[0.2em] text-emerald-500/40 mt-0.5">INTEGRITY. SECURITY. TRUST</div>
       </div>
-      <div className="flex items-center gap-4 text-[9px] text-emerald-500/60 font-mono">
+
+      <div className="flex flex-row md:flex-row items-center gap-4 text-[9px] text-emerald-500/60 font-mono w-full md:w-auto justify-between md:justify-end border-t border-emerald-900/40 md:border-t-0 pt-2 md:pt-0">
         <div>
           <span className="text-emerald-400/40">TIME: </span>
           <span className="text-emerald-300/80">{date ? date.toLocaleTimeString('en-US', { hour12: false }) : '00:00:00'} UTC</span>
@@ -455,7 +469,7 @@ function Header() {
           <span className="text-emerald-400/40">DATE: </span>
           <span className="text-emerald-300/80">{date ? date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '00/00/0000'}</span>
         </div>
-        <div>
+        <div className="hidden sm:block">
           <span className="text-emerald-400/40">SESSION: </span>
           <span className="text-emerald-300/80">GTB-7719-AX09</span>
         </div>
@@ -484,6 +498,50 @@ function SubHeader() {
   );
 }
 
+const generateMockTxn = () => {
+  const types = ["WIRE OUT", "WIRE IN", "ACH CLEARING", "SWIFT NETWORK", "INTERNAL ROUTING"];
+  const type = types[Math.floor(Math.random() * types.length)];
+  const id = `TX-${Math.floor(Math.random() * 1000000).toString().padStart(6, '0')}`;
+  const amount = (Math.random() * 500000).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  return { id, type, amount, status: 'VERIFIED', time: new Date().toLocaleTimeString('en-US', { hour12: false }) };
+};
+
+function ScrollingTransactions() {
+  const [txns, setTxns] = useState<any[]>([]);
+  useEffect(() => {
+    setTxns(Array.from({ length: 20 }, generateMockTxn));
+    
+    const int = setInterval(() => {
+      setTxns(prev => {
+        const newTxns = [generateMockTxn(), ...prev];
+        newTxns.pop();
+        return newTxns;
+      });
+    }, 3000);
+    return () => clearInterval(int);
+  }, []);
+
+  return (
+    <div className="border-t border-emerald-900/40 bg-black/80 backdrop-blur-sm overflow-hidden py-3 relative flex items-center mt-auto">
+      <div className="absolute left-0 z-10 w-16 md:w-32 h-full bg-gradient-to-r from-[#020605] to-transparent pointer-events-none" />
+      <div className="absolute right-0 z-10 w-16 md:w-32 h-full bg-gradient-to-l from-[#020605] to-transparent pointer-events-none" />
+      
+      <div className="flex animate-marquee whitespace-nowrap min-w-max">
+        {[...txns, ...txns].map((txn, i) => (
+          <div key={i} className="flex items-center gap-4 px-6 border-r border-emerald-900/30 text-[10px] font-mono">
+            <Activity size={12} className="text-emerald-500/50 shrink-0" />
+            <span className="text-cyan-500/60">{txn.time}</span>
+            <span className="text-emerald-500/80">{txn.id}</span>
+            <span className="text-emerald-300">{txn.type}</span>
+            <span className="text-emerald-400 font-semibold">{txn.amount}</span>
+            <span className="text-green-400">[{txn.status}]</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <div className="terminal-container min-h-screen bg-[#020605] text-emerald-400 font-mono relative overflow-x-hidden">
@@ -493,9 +551,9 @@ export default function App() {
         <SubHeader />
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 px-4 py-3">
-          <StatusBadge icon="🏛️" title="DEPARTMENT OF TREASURY" lines={["CONFIRMATION: RECEIVED", "STATUS: CLEARED"]} />
-          <StatusBadge icon="🌐" title="GLOBAL CLEARING NETWORK" lines={["STATUS: ACTIVE", "CLEARANCE CODE: GCN-884-221A"]} />
-          <StatusBadge icon="✅" title="COMPLIANCE & REGULATORY" lines={["STATUS: APPROVED", "REFERENCE: CR-7721-09X"]} />
+          <StatusBadge icon={<Landmark size={28} strokeWidth={1.5} />} title="DEPARTMENT OF TREASURY" lines={["CONFIRMATION: RECEIVED", "STATUS: CLEARED"]} />
+          <StatusBadge icon={<Globe size={28} strokeWidth={1.5} />} title="GLOBAL CLEARING NETWORK" lines={["STATUS: ACTIVE", "CLEARANCE CODE: GCN-884-221A"]} />
+          <StatusBadge icon={<ShieldCheck size={28} strokeWidth={1.5} />} title="COMPLIANCE & REGULATORY" lines={["STATUS: APPROVED", "REFERENCE: CR-7721-09X"]} />
         </div>
         
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-[250px_1fr_250px] gap-4 px-4 pb-4">
@@ -522,6 +580,8 @@ export default function App() {
         <div className="px-4 py-3">
           <SystemTerminal />
         </div>
+        
+        <ScrollingTransactions />
       </div>
     </div>
   );
