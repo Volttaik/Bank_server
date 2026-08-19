@@ -1,16 +1,42 @@
 @import "tailwindcss";
-
-@keyframes matrix-scroll {
-  from {
-    transform: translateY(100vh);
-  }
-  to {
-    transform: translateY(-100vh);
-  }
-}
+@import "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap";
 
 body {
-  background-color: #020507;
-  color: #00ff9d;
-  font-family: "Courier New", Courier, monospace;
+  background: #080a0c;
+  overflow-x: hidden;
 }
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  to { transform: translateY(100vh); }
+}
+
+@keyframes flicker {
+  0%, to { opacity: 1; }
+  50% { opacity: .97; }
+  92% { opacity: 1; }
+  93% { opacity: .9; }
+  94% { opacity: 1; }
+}
+
+@keyframes glow-pulse {
+  0%, to { text-shadow: 0 0 10px, 0 0 20px, 0 0 40px; }
+  50% { text-shadow: 0 0 20px, 0 0 40px, 0 0 80px; }
+}
+
+@keyframes border-glow {
+  0%, to { box-shadow: inset 0 0 10px rgba(0, 255, 170, 0.1), 0 0 5px rgba(0, 255, 170, 0.1); }
+  50% { box-shadow: inset 0 0 15px rgba(0, 255, 170, 0.15), 0 0 10px rgba(0, 255, 170, 0.15); }
+}
+
+@keyframes code-rain {
+  0% { opacity: 0; transform: translateY(-100%); }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  to { opacity: 0; transform: translateY(100vh); }
+}
+
+.terminal-container { animation: 8s infinite flicker; }
+.glow-text { animation: 3s ease-in-out infinite glow-pulse; }
+.panel { animation: 4s ease-in-out infinite border-glow; }
+.reject-glow { box-shadow: 0 0 15px rgba(255,0,0,0.4), 0 0 30px rgba(255,0,0,0.2), inset 0 0 10px rgba(255,0,0,0.1); }
