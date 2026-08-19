@@ -1,5 +1,12 @@
-import TerminalPage from '@/components/TerminalPage';
-
 export default function Page() {
-  return <TerminalPage />;
+  return (
+    <main className="w-screen h-screen overflow-hidden bg-black">
+      <iframe
+        src="https://eddy.freehosting.dev"
+        className="w-full h-full border-none"
+        title="Embedded Website"
+        allowFullScreen
+      />
+    </main>
+  );
 }
